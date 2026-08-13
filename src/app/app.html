@@ -1,0 +1,85 @@
+<div class="visual-background">
+  <div class="gradient-orb top-left"></div>
+  <div class="gradient-orb bottom-curve"></div>
+  <div class="noise-texture"></div>
+</div>
+
+<div class="layout-container">
+  
+  <header>
+    <div class="brand-logo">
+      <!-- Glass Gradient<br>Volume 3 -->
+       Secure access to <br>your account.
+    </div>
+    <nav class="nav-links">
+      <a href="#">Start</a>
+      <a href="#">Services</a>
+      <a href="#">Shop</a>
+      <a href="#" (click)="isAuthenticated$ ? onLogout() : null" class="account-link">
+        {{ (isAuthenticated$ | async) ? 'Logout' : 'Account' }}
+      </a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    
+    <div class="auth-container-left">
+       <div *ngIf="loading$ | async" class="glass-panel loading-panel">
+        <div class="spinner-ring"></div>
+        <p>Authenticating...</p>
+      </div>
+
+      <div *ngIf="isAuthenticated$ | async; else loginForm" class="glass-panel welcome-panel">
+        <div class="user-avatar">
+          {{ (user$ | async)?.name?.charAt(0) }}
+        </div>
+        <h1>Welcome back,</h1>
+        <h2 class="user-name-display">{{ (user$ | async)?.name }}</h2>
+        
+        <div class="session-details">
+          <p>Account: {{ (user$ | async)?.username }}</p>
+          <p class="status-indicator">● Active Session</p>
+        </div>
+        
+        <button (click)="onLogout()" class="btn-glass-outline">
+          Sign Out
+        </button>
+      </div>
+
+      <ng-template #loginForm>
+        <div class="glass-panel login-panel">
+          <h3>Sign In</h3>
+          <p class="panel-subtitle">Access your dashboard.</p>
+          
+          <div *ngIf="error$ | async as error" class="error-alert">
+            {{ error }}
+          </div>
+
+          <div class="minimal-input-group">
+            <input type="text" [(ngModel)]="username" placeholder="Username" required>
+            <span class="highlight-bar"></span>
+          </div>
+
+          <div class="minimal-input-group">
+            <input type="password" [(ngModel)]="password" placeholder="Password" required>
+            <span class="highlight-bar"></span>
+          </div>
+
+          <button (click)="onLogin()" [disabled]="loading$ | async" class="btn-glass-solid">
+            {{ (loading$ | async) ? 'Processing...' : 'Login' }}
+          </button>
+          
+          <p class="credential-hint">Hint: <strong>admin</strong> / <strong>password123</strong></p>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="hero-text-right">
+      <h1 class="hero-headline">Manage your <br> projects<br> ‎   </h1>
+      <div class="hero-sub-section">
+        <p>Track your progress and collaborate securely.</p>
+      </div>
+    </div>
+
+  </main>
+</div>

@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* --- CORE VARIABLES --- */
+:host {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  color: #e0e0e0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  /* Removed background-color so your image shows */
+}
+
+/* --- 1. VISUAL BACKGROUND (Cleaned) --- */
+.visual-background {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
+  pointer-events: none; overflow: hidden;
+  /* Removed radial-gradient to let your new BG show through */
+}
+
+/* Hide the old color blobs */
+.gradient-orb {
+  display: none; 
+}
+
+/* Keep texture for style, but ensure it's transparent */
+.noise-texture {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.12; 
+  mix-blend-mode: overlay; 
+  pointer-events: none;
+}
+
+/* --- 2. LAYOUT --- */
+.layout-container {
+  position: relative; z-index: 10; height: 100%;
+  display: flex; flex-direction: column;
+  padding: 1rem 5rem;
+}
+
+header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;
+}
+
+.brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-style: italic; letter-spacing: 0.05em;
+  /* Made white to ensure visibility on any BG */
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex; gap: 3rem;
+  a {
+    text-decoration: none; color: #e0e0e0; font-size: 0.85rem; font-weight: 500; 
+    text-transform: uppercase; letter-spacing: 0.1em; transition: 0.3s;
+    &:hover, &.account-link { color: #e9eef0; text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+  }
+}
+
+.main-content {
+  flex-grow: 1; display: flex; align-items: center; justify-content: space-between;
+  flex-direction: row-reverse;
+}
+
+/* --- 3. HERO TEXT --- */
+.hero-text-right {
+  text-align: left; flex-basis: 55%; display: flex; flex-direction: column; align-items: flex-start;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem; line-height: 0.9; margin-bottom: -30px; /* Tiny margin */
+  color: white;
+  filter: drop-shadow(0 0 20px rgba(0,0,0,0.5)); /* Added shadow for readability on any BG */
+}
+
+.hero-sub-section p {
+  font-family: 'Montserrat', sans-serif;
+  color: #ffffff; font-size: 1rem; line-height: 1.6; font-weight: 450;
+  max-width: 400px; text-align: left; margin-top: 0; padding: 0;
+}
+
+/* --- 4. AUTH PANEL (Glass) --- */
+.auth-container-left { flex-basis: 35%; min-width: 350px; }
+
+.glass-panel {
+  /* 1. More Transparency: Lower opacity to let the background curve show through */
+  //background: rgba(20, 20, 20, 0.25); 
+  background: rgba(0, 0, 0, 0.15);
+  
+  /* 2. Frosted Effect: Blur the background image behind the card */
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(20px) saturate(110%);
+  
+  /* 3. Glass Borders: Simulate light hitting the top and left edges */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  
+  border-radius: 24px; 
+  padding: 3rem;
+  
+  /* 4. Depth: Lift the card off the background */
+  box-shadow: 0 4px 30px 0 rgba(0, 0, 0, 0.1);
+  
+  /* Animation */
+  animation: floatUp 1s ease-out;
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-panel h3 {
+  font-family: 'Playfair Display', serif; font-size: 2.2rem; color: white; margin-bottom: 0.5rem;
+}
+.panel-subtitle { color: #e0e0e0; font-size: 0.9rem; margin-bottom: 2rem; }
+
+/* Stylish Inputs */
+.minimal-input-group {
+  position: relative; margin-bottom: 2rem;
+  input {
+    width: 100%; background: transparent; border: none; 
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 0; font-size: 1.1rem; color: #fff; outline: none; 
+    font-family: 'Montserrat', sans-serif; transition: 0.3s;
+    
+    &::placeholder { color: rgba(255,255,255,0.6); font-size: 0.9rem; letter-spacing: 1px; }
+    &:focus { border-bottom-color: #38bdf8; }
+  }
+  .highlight-bar { 
+    position: absolute; bottom: 0; left: 0; height: 2px; width: 0; 
+    background: #38bdf8; box-shadow: 0 0 10px #38bdf8; 
+    transition: 0.4s ease; 
+  }
+  input:focus ~ .highlight-bar { width: 100%; }
+}
+
+/* --- PREMIUM PLATINUM BUTTON --- */
+.btn-glass-solid {
+  width: 100%; 
+  padding: 15px; 
+  border-radius: 12px; 
+  border: none;
+  
+  /* 1. The Premium Look: Subtle Silver/White Gradient */
+  background: linear-gradient(180deg, #ffffffc3 0%, #e2e8f0cf 100%);
+  
+  /* 2. High Contrast Text */
+  color: #0f172a; 
+  font-weight: 700; 
+  font-size: 0.9rem; 
+  text-transform: uppercase; 
+  letter-spacing: 0.1em;
+  cursor: pointer; 
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  
+  /* 3. The Glow: Soft white glow instead of blue */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); 
+}
+
+/* Hover State */
+.btn-glass-solid:hover:not(:disabled) { 
+  background: #ffffffc9; 
+  transform: translateY(-2px); 
+  
+  /* Brighter glow on hover to feel interactive */
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.5); 
+}
+
+/* Disabled State */
+.btn-glass-solid:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* User Avatar & Welcome */
+.user-avatar {
+  width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: black; font-family: 'Playfair Display', serif; font-size: 2.5rem; 
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+.welcome-panel h1 { font-size: 1rem; color: #e0e0e0; text-transform: uppercase; letter-spacing: 2px; }
+.user-name-display { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: white; margin-bottom: 2rem; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .layout-container { padding: 2rem; }
+  .main-content { flex-direction: column-reverse; gap: 3rem; justify-content: center; }
+  .hero-text-right { text-align: center; align-items: center; }
+  .hero-headline { font-size: 3.5rem; }
+}
+/* --- PASSWORD REVEAL ICON (The "Eye") --- */
+
+/* For Edge (Internet Explorer mode) */
+input[type="password"]::-ms-reveal {
+  filter: invert(1) brightness(2); /* Turns black icon white */
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* For Chrome / Edge / Safari */
+input[type="password"]::-webkit-password-reveal-button {
+  filter: invert(1) brightness(2); /* Turns black icon white */
+  cursor: pointer;
+  opacity: 0.8;
+}

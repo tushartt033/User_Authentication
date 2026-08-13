@@ -1,0 +1,64 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "password123",
+      "name": "Super Admin"
+    },
+    {
+      "id": "2",
+      "username": "Tushar",
+      "password": "Tushar123",
+      "name": "Tushar Tanishq"
+    },
+    {
+      "id": "3",
+      "username": "priya",
+      "password": "priya123",
+      "name": "Priya Patel"
+    },
+    {
+      "id": "4",
+      "username": "amit",
+      "password": "amit123",
+      "name": "Amit Verma"
+    },
+    {
+      "id": "5",
+      "username": "sneha",
+      "password": "sneha123",
+      "name": "Sneha Gupta"
+    },
+    {
+      "id": "6",
+      "username": "vikram",
+      "password": "vikram123",
+      "name": "Vikram Singh"
+    },
+    {
+      "id": "7",
+      "username": "anjali",
+      "password": "anjali123",
+      "name": "Anjali Rao"
+    },
+    {
+      "id": "8",
+      "username": "karan",
+      "password": "karan123",
+      "name": "Karan Malhotra"
+    },
+    {
+      "id": "9",
+      "username": "neha",
+      "password": "neha123",
+      "name": "Neha Iyer"
+    },
+    {
+      "id": "10",
+      "username": "rohan",
+      "password": "rohan123",
+      "name": "Rohan Das"
+    }
+  ]
+}
